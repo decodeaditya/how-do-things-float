@@ -9,9 +9,9 @@ const examples = [
 ];
 
 const sliderLabels = [
-    ['0.5', '1.0', '1.24', '13.6'],
-    ['0.7 (Gasoline)', '1.0 (Water)', '1.24 (Dead Sea)', '13.6 (Mercury)'],
-    ['1 (Small)', '5 (Big)', '10 (Large)', '20 (Huge)']
+    ['0.5 cm³/g', '14.0 cm³/g'],
+    ['0.5 cm³/g', '14.0 cm³/g'],
+    ['1 (Small)', '20 (Huge)']
 ]
 
 const InteractiveGame = () => {
@@ -36,7 +36,7 @@ const InteractiveGame = () => {
     const scaleFactor = (Math.cbrt(objectSize) - 1) / (Math.cbrt(20) - 1);
     const blockSizePx = Math.round(minSize + scaleFactor * (maxSize - minSize));
 
-    const waterSurfaceY = 120; 
+    const waterSurfaceY = 120;
     const tankBottomY = 304;
 
     const blockTopY = isNeutral
@@ -46,11 +46,29 @@ const InteractiveGame = () => {
             : tankBottomY - blockSizePx;
 
     const getFluidStyle = () => {
-        if (fluidDensity >= 10) return 'bg-slate-400/80 border-slate-500'; // Mercury-like
-        if (fluidDensity >= 1.2) return 'bg-teal-400/45 border-teal-500'; // Salty Dead Sea
-        if (fluidDensity < 0.85) return 'bg-amber-300/40 border-amber-400'; // Oil-like
-        return 'bg-sky-400/40 border-sky-500'; // Fresh water
+        if (fluidDensity >= 10) return 'bg-slate-400/80 border-slate-500'; // like mercury
+        if (fluidDensity >= 1.2) return 'bg-teal-400/45 border-teal-500'; // salty water
+        if (fluidDensity < 0.85) return 'bg-amber-300/40 border-amber-400'; // like oil
+        return 'bg-sky-400/40 border-sky-500'; // else normal water
     };
+
+    const getFluidMaterial = (d: number) => {
+        if (d <= 0.85) return "Gasoline";
+        if (d <= 1.1) return "Fresh Water";
+        if (d <= 1.5) return "Dead Sea";
+        if (d <= 12.5) return "Heavy Liquid";
+        return "Liquid Mercury";
+    };
+
+
+    const getObjectMaterial = (d: number) => {
+        if (d <= 0.6) return "Balsa Wood";
+        if (d <= 0.9) return "Pine Wood";
+        if (d <= 1.1) return "Ice";
+        if (d <= 1.5) return "Plastic";
+        if (d <= 7.9) return "Steel";
+        return "Lead";
+    }
 
     return (
         <section
@@ -76,20 +94,22 @@ const InteractiveGame = () => {
                             value={objectDensity}
                             min={0.5}
                             max={14.0}
-                            step={0.05}
+                            step={0.5}
                             onChange={setObjectDensity}
                             sliderLabels={sliderLabels[0]}
+                            description={getObjectMaterial(objectDensity)}
                         />
 
                         <Slider
                             label="Fluid Density"
                             unit="g/cm³"
                             value={fluidDensity}
-                            min={0.7}
-                            max={13.6}
-                            step={0.05}
+                            min={0.5}
+                            max={14.0}
+                            step={0.5}
                             onChange={setFluidDensity}
                             sliderLabels={sliderLabels[1]}
+                            description={getFluidMaterial(fluidDensity)}
                         />
 
                         <Slider
@@ -118,7 +138,7 @@ const InteractiveGame = () => {
                                         setFluidDensity(preset.fluid);
                                         setObjectSize(preset.size);
                                     }}
-                                    className="text-xs font-semibold px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition cursor-pointer"
+                                    className="text-xs font-semibold px-3 py-1.5 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition cursor-pointer"
                                 >
                                     {preset.label}
                                 </button>
@@ -128,8 +148,8 @@ const InteractiveGame = () => {
                 </div>
 
                 <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
-                
-                    <div className="relative h-80 w-full rounded-2xl border-2 border-slate-300 bg-slate-50 overflow-hidden shadow-inner">
+
+                    <div className="relative h-80 w-full rounded border-2 border-slate-300 bg-slate-50 overflow-hidden shadow-inner">
                         <span className="absolute top-3 left-4 text-xs font-semibold text-slate-400">
                             Air
                         </span>
@@ -158,8 +178,8 @@ const InteractiveGame = () => {
                         </div>
                     </div>
 
-                     <div
-                        className={`rounded-2xl px-5 py-3.5 flex items-center ${isNeutral
+                    <div
+                        className={`rounded px-5 py-3.5 flex items-center ${isNeutral
                             ? 'bg-amber-50 text-amber-900'
                             : isFloating
                                 ? 'bg-indigo-50'
@@ -181,7 +201,7 @@ const InteractiveGame = () => {
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-xl bg-gray-100 p-3.5">
+                        <div className="rounded bg-gray-100 p-3.5">
                             <p className="text-xs font-semibold text-slate-500">
                                 Downward Weight
                             </p>
@@ -192,7 +212,7 @@ const InteractiveGame = () => {
                                 Mass: {objectMassGrams.toFixed(1)} g
                             </p>
                         </div>
-                        <div className="rounded-xl bg-gray-100 p-3.5">
+                        <div className="rounded bg-gray-100 p-3.5">
                             <p className="text-xs font-semibold text-slate-500">
                                 Upward Buoyancy
                             </p>
@@ -210,11 +230,11 @@ const InteractiveGame = () => {
     );
 };
 
-const Slider = ({ label, value, min, max, step, onChange, unit, sliderLabels }: { label: string; value: number; min: number; max: number; step: number; onChange: (value: number) => void; unit: string; sliderLabels: string[] }) => (
+const Slider = ({ label, value, min, max, step, onChange, unit, sliderLabels, description }: { label: string; value: number; min: number; max: number; step: number; onChange: (value: number) => void; unit: string; sliderLabels: string[]; description?: string }) => (
     <div className="space-y-2">
         <div className="flex items-center justify-between">
             <label className="text-sm font-bold text-slate-800">{label}</label>
-            <span className="text-sm font-semibold text-slate-700">{value.toFixed(2)} {unit}</span>
+            <span className="text-sm font-semibold text-slate-700">{value.toFixed(2)} {unit} {description && <span className="text-xs text-slate-500">(e.g., {description})</span>}</span>
         </div>
         <input
             type="range"
