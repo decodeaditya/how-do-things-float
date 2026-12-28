@@ -58,7 +58,6 @@ const InteractiveGame = () => {
         >
             <header className="max-w-2xl space-y-3 mb-10 text-center mx-auto">
                 <h2
-                    id="interactive-lab-heading"
                     className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight"
                 >
                     Try Scenarios
@@ -69,7 +68,7 @@ const InteractiveGame = () => {
             </header>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-                <div className="lg:col-span-7 bg-white rounded-2xl shadow-xs p-6 sm:p-8 flex flex-col justify-between space-y-8">
+                <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-8">
                     <div className="space-y-6">
                         <Slider
                             label="Object Density"
@@ -160,11 +159,11 @@ const InteractiveGame = () => {
                     </div>
 
                      <div
-                        className={`rounded-2xl px-5 py-3.5 border flex items-center ${isNeutral
-                            ? 'bg-amber-50 border-amber-200 text-amber-900'
+                        className={`rounded-2xl px-5 py-3.5 flex items-center ${isNeutral
+                            ? 'bg-amber-50 text-amber-900'
                             : isFloating
-                                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                                : 'bg-rose-50 border-rose-200 text-rose-900'
+                                ? 'bg-indigo-50'
+                                : 'bg-blue-50'
                             }`}
                     >
                         <div>
@@ -175,14 +174,14 @@ const InteractiveGame = () => {
                                 {isNeutral
                                     ? 'Neutrally Buoyant (Suspended)'
                                     : isFloating
-                                        ? `Floating (${Math.round(submergedFraction * 100)}% submerged)`
+                                        ? `Floating and ${Math.round(submergedFraction * 100)}% submerged in the fluid`
                                         : 'Sinking (Weight > Buoyancy)'}
                             </p>
                         </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-xl bg-white border border-slate-200/80 p-3.5">
+                        <div className="rounded-xl bg-gray-100 p-3.5">
                             <p className="text-xs font-semibold text-slate-500">
                                 Downward Weight
                             </p>
@@ -193,7 +192,7 @@ const InteractiveGame = () => {
                                 Mass: {objectMassGrams.toFixed(1)} g
                             </p>
                         </div>
-                        <div className="rounded-xl bg-white border border-slate-200/80 p-3.5">
+                        <div className="rounded-xl bg-gray-100 p-3.5">
                             <p className="text-xs font-semibold text-slate-500">
                                 Upward Buoyancy
                             </p>
