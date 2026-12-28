@@ -23,4 +23,6 @@ then open http://localhost:5173 and then you can customize the project.
 
 ## Finally!
 
-Right now all 5 parts and the interactive tank are working with live force readouts and I hope you understood why things float. Bye!!
+Right now all 5 parts and the interactive tank are working with live force readouts and I hope you understood why things float. Bye!! 
+
+Also thanks to **Freepik** for vector animated Images :))
